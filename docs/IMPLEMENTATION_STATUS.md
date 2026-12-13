@@ -1,25 +1,17 @@
-# Implementation Status
+# Implementation status
 
-The current authoritative records are:
-- [16 October phase-1 follow-up](../README_SUIVI_PHASE_1.md): professor presentation, complete file guide and current acceptance evidence.
-- [13 October engineering review](QUALITY_REPORT_2026-10-13.md): current corrections, final local verification and full quality checklist.
-- [Full audit](AUDIT.md): findings, corrections, boundaries and external acceptance gates.
-- [Executed tests](TESTING.md): commands, actual results and explicit unexecuted checks.
-- [Professor matrix](PROFESSOR_REQUIREMENTS.md): every roadmap requirement -> implementation -> files -> proof.
-- [Architecture](ARCHITECTURE.md): actors, business logic, data and diagrams.
+The [roadmap acceptance checklist](PROFESSOR_REQUIREMENTS.md) tracks all three phases,
+with evidence for each checked item and the conditions required to close open items.
 
-Local application verification includes backend/frontend/mailer tests, production builds,
-twelve browser scenarios, real local SMTP, real MiniLM persistence/retrieval and a real Groq answer.
-There are no normal-runtime fake providers or production dashboard fixtures.
-
-Complete professor acceptance still requires running the Docker stack on a Linux VM,
-checking target volume persistence/restoration and a clean-room manual installation.
-The validated revision is integrated into `main`; the [hosted pipeline](https://github.com/dhiaxayed/SupportDeflect_AI/actions/workflows/ci.yml?query=branch%3Amain)
-records current per-job results. All six jobs of the initial reviewed run passed,
-including real PostgreSQL integration and actual Docker ingress/persistence/full restore.
-A written Dockerfile or a passing Compose config check is not presented as that proof.
-
-On 2 October 2026, operator safety regressions and an executable Compose acceptance probe were
-added. The CI containers job now includes startup, sole proxy ingress, actual SMTP, down/up
-persistence, fresh-volume restore and subsequent writes. Its hosted execution is tracked in Actions.
-The user confirmed that no target VM exists yet; the requirement matrix keeps phases 2 and 3 open.
+- **Application.** Local execution and the core workflows passed for the audited
+  application revision. The verification ledger records the test suites, persisted
+  native instance and separate real-model check. [Test ledger](TESTING.md)
+- **Infrastructure.** The container stack passed startup, proxy ingress, local SMTP,
+  persistence and a full restore in hosted CI. Acceptance on the designated
+  Linux VM remains open. [Containers job](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/39018674003/job/117355903206)
+- **Operations.** The Git workflow, build/test pipeline and runbook are in place.
+  Clean-clone handover and a manual release on the target VM remain open.
+  [Successful workflow run](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/39018674003) ·
+  [Operator runbook](RUNBOOK.md)
+- **Cloud dependency.** The normal application still uses Groq for answer generation.
+  [AI runtime boundary](AI.md#runtime-and-data-boundary)

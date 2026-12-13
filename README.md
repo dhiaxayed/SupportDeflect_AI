@@ -6,7 +6,8 @@ Self-hosted, multi-tenant customer support: local knowledge retrieval, Groq-gene
 a configurable embeddable widget, human follow-up and an operational administration console.
 There is no payment gateway, cloud database, cloud storage or external email service in the default stack.
 
-French phase-1 presentation and requirements tracking:
+Track all three phases in the [roadmap acceptance checklist](docs/PROFESSOR_REQUIREMENTS.md).
+For the French application presentation, read the
 [README de suivi — phase 1](README_SUIVI_PHASE_1.md), including authors, problem,
 roles, architecture, data model, diagrams, local demonstration and acceptance evidence.
 For code comprehension, use the [per-file French guide](docs/FILE_GUIDE_FR.md) and
@@ -129,9 +130,13 @@ French presentation guide: [Acteurs, fonctionnalites, logique et schemas](docs/G
 
 ## Verification and Acceptance
 
-Phase 1 has local execution evidence. Phases 2 and 3 are implemented/prepared but remain open
-until an actual Linux VM deployment/reboot/restore and a passing hosted CI run are observed.
-The user confirmed on 2 October 2026 that the VM has not been created yet.
+Phase 1 passed local application acceptance. The audited application revision `b0ff90b`
+passed all six [GitHub Actions jobs](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/39018674003),
+including PostgreSQL, proxy ingress, SMTP, Compose restart persistence and full restore.
+Phases 2 and 3 still require evidence from the designated Linux VM, including a clean-clone
+installation, reboot persistence, a restore rehearsal and a manual release. The
+[roadmap checklist](docs/PROFESSOR_REQUIREMENTS.md) records each task and the open zero-cloud
+criterion for answer generation.
 
 On the running Compose host, `python3 scripts/verify_stack.py` produces a sanitized runtime
 report and a nonzero exit code if checks fail. See the [acceptance procedure](docs/RUNBOOK.md#executable-acceptance)
@@ -140,7 +145,7 @@ for explicit synthetic-data, down/up persistence and post-reboot checks. This is
 - [Commands and actual results](docs/TESTING.md)
 - [16 October 2026 phase-1 presentation](README_SUIVI_PHASE_1.md)
 - [13 October 2026 engineering review](docs/QUALITY_REPORT_2026-10-13.md)
-- [Professor requirement -> implementation -> files -> proof](docs/PROFESSOR_REQUIREMENTS.md)
+- [All three phases, with completion status and evidence](docs/PROFESSOR_REQUIREMENTS.md)
 - [Audit findings and remaining acceptance gates](docs/AUDIT.md)
 - [Installation, operation, backup, restore and presentation runbook](docs/RUNBOOK.md)
 - [API](docs/API.md), [security](docs/SECURITY.md), [Super Admin](docs/SUPER_ADMIN.md)

@@ -1,107 +1,154 @@
-# Professor Requirement -> Implementation -> Files -> Test / Proof
+# Roadmap acceptance checklist / Suivi du cahier des charges
 
-The latest phase-1/documentation review is the [16 October 2026 presentation](../README_SUIVI_PHASE_1.md)
-and [test ledger](TESTING.md). The [13 October engineering review](QUALITY_REPORT_2026-10-13.md)
-records the preceding behavioral fixes. Earlier dated results below remain
-historical snapshots. Local checks and actual hosted results are recorded separately below;
-target-VM provisioning and reboot/manual-release acceptance remain open.
+Reviewed on **13 December 2026** against both language versions of
+`Local-Infrastructure-Project-Roadmap-EN-FR (2).docx` and the full project tree.
+The English and French sections specify the same three phases, 17 key tasks,
+three phase checkpoints and four early decisions. The source SHA-256 is
+`3f4a3b8e6a8e9990009e0b5c7e21bf350bee4d3a53caa3a8fc518e7fbfc706f6`.
 
-Sources reviewed: Local-Infrastructure-Project-Roadmap-EN-FR.docx and the supplied
-Local-Infrastructure-Project-Roadmap-EN-FR (1).docx (English and French sections).
-The existing project records Groq as its sole runtime cloud exception to the roadmap's self-hosting rule.
-This is an explicit deviation from literal zero-cloud compliance; teacher acceptance of that
-exception remains a scope decision, not a result proved by application tests.
-All other core services remain local. Provisioning decision: manual Ubuntu Server VM.
-"Implemented" below is not a claim that an unavailable infrastructure test has run.
+**15 of 17 key tasks are checked. One of the three phase checkpoints is closed.**
+All six jobs passed for the audited application revision `b0ff90b` on `main`.
+The designated Linux VM and a clean handover remain unverified. Groq is still
+required for answer generation, so the roadmap's zero-cloud criterion remains open.
+[Audited commit](https://github.com/dhiaxayed/SupportDeflect_AI/commit/b0ff90bdede9e4a219cd0b4630064bd82003ba01) ·
+[GitHub Actions evidence](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/39018674003)
 
-## Gate Status Snapshot: 16 October 2026
+**Bilan.** La phase 1 est validée pour le périmètre applicatif actuel.
+La stack conteneurisée et le pipeline ont été vérifiés en CI. Les phases 2 et 3
+restent ouvertes jusqu'au déploiement manuel sur la VM Linux cible, à la preuve
+de persistance après redémarrage et à la reproduction de l'installation depuis
+un clone propre. La génération de réponses dépend encore de Groq.
 
-| Phase | Current status | Remaining acceptance condition |
-|---|---|---|
-| 1 - Application | Locally demonstrated; executable API, browser, SMTP, build and real AI evidence recorded | Keep the suite passing for the approved source revision |
-| 2 - Infrastructure | Real Compose ingress/persistence/restore passed in hosted CI; target-VM phase not accepted yet | Provision and exercise the target VM, including reboot and operator installation |
-| 3 - Operations | Reviewed branch published; first complete hosted pipeline passed | Keep the latest revision green and complete clean-room target-VM installation/manual release |
+## Phase 1 — Application / Semaines 1 à 4
 
-Principal branch: `main`, integrated after the complete successful run on `dc600a1`.
-Initial feature-branch publication was `40b8b03` on `feature/supportdeflect-v2`.
-The [hosted run](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/38849007018)
-has passed backend (165 tests, 91% statement coverage), real PostgreSQL/pgvector,
-frontend, mailer, twelve browser checks and the complete containers job: **six jobs successful**.
-Containers verified startup/sole ingress/SMTP, down-up persistence, fresh-volume restore and
-new writes after restore. The Actions page also gives later run results. Hosted Linux
-execution does not stand in for the target VM/reboot gate.
+- [x] **Requirements and architecture / Cahier des charges et architecture.** The
+  application scope, roles, tenant boundaries, service flows and data model are documented.
+  [Phase 1 presentation](../README_SUIVI_PHASE_1.md) · [Architecture](ARCHITECTURE.md)
+- [x] **Frontend.** Public registration and login, tenant workspaces, the agent
+  inbox, widget studio and platform administration use the application API.
+  Browser tests cover tenant and platform workflows, session changes and the embedded widget.
+  [Routes](../frontend/src/routes/) · [Browser job](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/39018674003/job/117355903162)
+- [x] **Backend and API / Backend et API.** FastAPI implements ingestion, scoped
+  retrieval, widget chat, escalation and administration. Automated tests exercise
+  HTTP behavior and tenant boundaries. [API contracts](API.md) · [API routes](../backend/app/routers/) ·
+  [Backend job](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/39018674003/job/117355903155)
+- [x] **Database schema / Schéma de base de données.** SQLAlchemy models and eight
+  Alembic migrations define persistent application data through revision `0008`.
+  The native path uses SQLite. The container stack uses PostgreSQL with pgvector.
+  [Models](../backend/app/models.py) · [Migrations](../backend/alembic/versions/) ·
+  [PostgreSQL job](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/39018674003/job/117355903165)
+- [x] **Authentication / Authentification.** Password hashing, signed sessions,
+  tenant-scoped roles, invitation expiry, mandatory initial password change and
+  session revocation are implemented and tested. [Security](SECURITY.md) ·
+  [Auth routes](../backend/app/routers/auth.py) · [Backend job](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/39018674003/job/117355903155)
+- [x] **Passing test suite / Suite de tests.** The recorded local release check passed
+  192 backend, 65 frontend, 22 Playwright, 8 mailer and 12 operator tests. The six
+  hosted jobs for the same application revision also passed.
+  [Test ledger](TESTING.md#revue-de-publication-du-17-octobre-2026) ·
+  [Full workflow run](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/39018674003)
 
-## Historical checkpoints: 3–8 October 2026
+- [x] **Phase 1 checkpoint / Condition de clôture.** The native application ran
+  with a persistent database and both workers. The local release evidence covers
+  ingestion, sourced answers, human handoff and visitor reply, local SMTP capture
+  and account workflows. The browser suite uses controlled AI fixtures. A separate
+  disposable check exercised real MiniLM retrieval and a sourced Groq answer.
+  [Native acceptance](TESTING.md#instance-native-persistante-du-17-octobre-2026) ·
+  [Real AI check](AI.md#verification)
 
-The 3-4 October architecture refactor retained the root layout, public contracts, database schema
-and approved design. Revalidation passed 63 backend tests, 23 frontend tests, 10 operator tests,
-four mailer tests and all eight browser scenarios in one run, plus lint/types/build/production smoke.
-Real local retrieval/Groq passed on 4 October; the updated native stack was restarted and its
-public/protected/health entry points verified on 5 October.
-See TESTING.md for the dated commands and qualifications; these do not close phases 2 and 3.
+## Phase 2 — Infrastructure / Semaines 5 à 8
 
-The 6 October AI repair adds migration 0006, multilingual local embeddings, hybrid retrieval,
-bounded history and server-verified citations. At that checkpoint, the complete backend suite passed 101 tests;
-the Playground and independent-widget browser journeys also pass. See the dated RAG section
-in TESTING.md; infrastructure gates remain open until their actual environment is available.
-Final 8 October verification confirms real Groq answers about the existing CV, pronoun-based
-skills follow-up, company clarification and honest abstention for an absent fact. Frontend
-tests, lint/types and operator tests were rerun after the interruption.
+- [ ] **Linux and server fundamentals / Fondamentaux Linux et serveur.** SSH,
+  host addressing, permissions, Docker service management and operational checks
+  are documented. Capture the operator's execution on the target Linux host.
+  [VM setup](VM_SETUP.md) · [Runbook](RUNBOOK.md)
+- [ ] **Provision the target virtual machine / Provisionner la VM cible.** The
+  documented choice is a manual Ubuntu Server 24.04 LTS installation. There is no
+  target-VM acceptance record with its identity, OS, resources and network address.
+  [Provisioning procedure](VM_SETUP.md#fixed-provisioning-choice)
+- [x] **Dockerfile for each application service / Dockerfiles des services.** CI built
+  the frontend, backend and mailer images. Migration and ingestion reuse the backend
+  image. PostgreSQL/pgvector, Traefik and Mailpit use versioned upstream images.
+  [Backend](../backend/Dockerfile) · [Frontend](../frontend/Dockerfile) ·
+  [Mailer](../mailer/Dockerfile) · [Containers job](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/39018674003/job/117355903206)
+- [x] **Docker Compose orchestration / Orchestration Compose.** On the Linux CI
+  runner, a single `docker compose up -d --build` brought up the configured
+  services, with health checks and a successful migration gate before API and worker startup.
+  [Compose configuration](../docker-compose.yml) ·
+  [Containers job](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/39018674003/job/117355903206)
+- [x] **Persistent volumes / Volumes persistants.** Named volumes store PostgreSQL,
+  widget assets, captured mail and the model cache. CI verified persistence across
+  Compose down/up, full restore onto fresh disposable volumes and writes after restore.
+  [Compose volumes](../docker-compose.yml) · [Backup and restore](RUNBOOK.md#backup) ·
+  [Containers job](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/39018674003/job/117355903206)
+- [x] **Container networking / Réseau de conteneurs.** Compose uses edge and data
+  networks. The runtime acceptance probe verified service attachments and sole host
+  ingress through the proxy. [Compose networks](../docker-compose.yml) ·
+  [Acceptance probe](../scripts/verify_stack.py)
+- [x] **Mandatory reverse proxy / Reverse proxy obligatoire.** Traefik is the sole
+  published ingress and routes the frontend, API/widget and protected mailbox.
+  CI verified the actual HTTP routes. The optional TLS overlay passed configuration
+  validation. [Routing rules](../infra/traefik/routes.yml) ·
+  [Containers job](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/39018674003/job/117355903206)
 
-`scripts/verify_stack.py` now collects real runtime evidence and fails when Docker is absent.
-`scripts/tests/test_operations.py` tests its safety/validation logic; passing those unit tests does
-not simulate a successful deployment. CI now starts the complete stack and rehearses backup/restore
-on disposable volumes. This hosted scenario is implemented, not yet observed executing.
+- [ ] **Phase 2 checkpoint / Condition de clôture.** Start the full stack via Compose
+  on the provisioned Linux VM. Verify Traefik from a second machine, confirm the
+  migration and healthy services, and compare the same persisted records across Compose
+  recreation and VM reboot. Capture a disposable restore rehearsal on the target
+  infrastructure. [VM verification](VM_SETUP.md#start-and-verify) ·
+  [Executable acceptance](RUNBOOK.md#executable-acceptance)
 
-## Phase 1: Application, Weeks 1-4
+## Phase 3 — Operations / Exploitation · Semaines 9 à 12
 
-| Professor requirement | Implementation | Files | Test / proof |
-|---|---|---|---|
-| Requirements and architecture | Actors, scope, diagrams, ownership, business rules | README.md; docs/ARCHITECTURE.md | Manual repository review; actor/API authorization tests |
-| Real frontend | React/TanStack authenticated tenant and platform workspaces | frontend/src/routes/; frontend/src/components/ | Type checking, unit tests, production build, desktop/mobile browser tests |
-| Real backend/API | FastAPI routes and business services | backend/app/main.py; backend/app/routers/; backend/app/services/ | Executable HTTP/API tests |
-| Database schema | SQLAlchemy models; Alembic 0001-0007; PostgreSQL pgvector; persisted SQLite development DB | backend/app/models.py; backend/alembic/ | Migration/local-persistence tests and real PostgreSQL/pgvector CI test passed |
-| Authentication | BCrypt, signed JWT, live DB roles, revocation, invitation expiry/reset | backend/app/security.py; app/deps.py; app/routers/auth.py | Login, wrong-role/foreign-tenant denial, password reset browser/API tests |
-| Passing test suite | Backend, frontend, mailer, real browser/SMTP and separate PostgreSQL tests | backend/tests/; backend/integration/; frontend/src/test/; frontend/e2e/; mailer/templates.test.mjs | Commands/results in TESTING.md; failures must block release |
-| Core use cases end to end | Knowledge -> widget -> answer/fallback -> Inbox -> human reply; administration and mail | app/services/rag.py; app/static/widget.js; frontend/e2e/ | Independent hostile-CSS HTML client, saved logo/design, real SMTP invitation; test LLM explicitly isolated |
-| Hard application checkpoint | Actual runtime, not compilation alone | docs/TESTING.md; docs/AUDIT.md | Local checks recorded; real Groq widget answer also verified (HTTP 200, one source) |
+- [x] **Git repository and branching model / Dépôt Git et modèle de branches.**
+  The documented workflow is feature branch, review, green CI and integration to
+  `main`. The previous phase branch and its validated history are on GitHub.
+  GitHub reported `main` as unprotected during this audit, so branch discipline
+  depends on the team's workflow.
+  [Git workflow](../README.md#git-workflow-and-ci) ·
+  [Published feature branch](https://github.com/dhiaxayed/SupportDeflect_AI/tree/feature/supportdeflect-v2) ·
+  [Feature branch CI](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/38850991816)
+- [x] **External configuration / Configuration séparée du code.** Environment
+  templates and a configuration generator separate private settings from source.
+  The application validates production settings at startup. Actual local environment
+  files and the local backup are ignored by Git.
+  [Environment template](../.env.example) · [Generator](../scripts/configure.py) ·
+  [Ignore rules](../.gitignore)
+- [x] **Automated build and test on every push / Build et tests à chaque push.**
+  GitHub Actions is configured for pushes and pull requests. On the audited push,
+  backend, PostgreSQL, frontend, mailer, browser and container jobs all passed.
+  The workflow builds and tests. Deployment is manual.
+  [Workflow](../.github/workflows/ci.yml) ·
+  [Successful push run](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/39018674003)
+- [x] **README and operator runbook / README et guide d'exploitation.** The repository
+  documents setup, verification, migrations, TLS, backup and restore, troubleshooting
+  and manual release. [README](../README.md) · [Runbook](RUNBOOK.md) ·
+  [Troubleshooting](TROUBLESHOOTING.md)
 
-## Phase 2: Infrastructure, Weeks 5-8
+- [ ] **Phase 3 checkpoint / Condition de clôture.** The hosted pipeline is green for
+  the audited application revision. Have a new operator start from a clean clone
+  on the target VM, bring up and verify the full stack, and record the manual
+  release using an approved Git revision. [VM setup](VM_SETUP.md) ·
+  [Manual release](RUNBOOK.md#manual-release)
 
-| Professor requirement | Implementation | Files | Test / proof |
-|---|---|---|---|
-| Linux/server fundamentals | SSH, host addressing, service inspection, disk/log/security procedure | docs/VM_SETUP.md; docs/RUNBOOK.md | Linux runner executed CI; target-VM operator/SSH procedure remains unexecuted |
-| Provision actual VM | Manual Ubuntu Server 24.04 LTS, hypervisor/bridged or NAT network | docs/VM_SETUP.md | NOT EXECUTED: no configured Linux VM or WSL distribution in this environment |
-| Dockerfile per application service | Multi-stage Python backend reused by worker/migration; Node frontend; Node mailer | backend/Dockerfile; frontend/Dockerfile; mailer/Dockerfile | Images built and ran in hosted CI; no local Windows Engine build claimed |
-| Infrastructure service packaging | Pinned upstream PostgreSQL/pgvector, Traefik, Mailpit images | docker-compose.yml | Compose configuration validated; upstream images do not need empty wrapper Dockerfiles |
-| Docker Compose orchestration | Dependency health, one-shot migration, restarts, log rotation | docker-compose.yml | Official standalone Compose config validation; API tests verify topology contract |
-| Container networking | edge_net/data_net; service DNS; only proxy host exposure | docker-compose.yml; scripts/verify_stack.py | Real attachments and routed requests passed on hosted Docker Engine |
-| Persistent volumes | Database, local logos, mailbox and model cache | docker-compose.yml | Hosted down/up comparisons passed; target-VM reboot still pending |
-| Mandatory reverse proxy | Sole published ingress; frontend/API/mail routes; no Docker socket | infra/traefik/routes.yml | Real sole-ingress and routed HTTP/API/mail checks passed in CI |
-| Single compose up starts stack | Environment generator, migrations before services | scripts/configure.py; docker-compose.yml; README.md | Clean ephemeral runner built/started stack successfully; target-VM procedure pending |
-| Data survives restart | Named volumes; exact identity/design/logo/mail comparisons; full restore with recorded ownership | scripts/verify_stack.py; scripts/backup_stack.sh; scripts/restore_stack.sh; scripts/restore_archive.py | Hosted down/up, fresh-volume restore and new writes passed; target-VM reboot remains unexecuted |
-| Decide provisioning early | Explicit manual VM installation, not an undecided Vagrant/Multipass alternative | docs/VM_SETUP.md | Decision documented |
-| Hard infrastructure checkpoint | Running VM/ingress/persistence required for acceptance | docs/RUNBOOK.md | OPEN: written configuration alone does not meet the teacher's definition of done |
+## Early decisions / Décisions à trancher tôt
 
-## Phase 3: Operations, Weeks 9-12
+- [x] **VM provisioning.** Manual Ubuntu Server installation selected. [VM setup](VM_SETUP.md)
+- [x] **Single entry point.** Traefik selected and tested as the only published ingress. [Routing rules](../infra/traefik/routes.yml)
+- [x] **Build/test CI with manual deployment.** The workflow builds and tests. The operator runs the documented deployment. [Workflow](../.github/workflows/ci.yml) · [Manual release](RUNBOOK.md#manual-release)
+- [x] **A checkpoint for each phase.** The three checkpoints above record separate application, infrastructure and operations evidence.
 
-| Professor requirement | Implementation | Files | Test / proof |
-|---|---|---|---|
-| Git repository and real branching model | Feature branch -> review -> CI -> main; existing root reorganization preserved | .git; README.md | Feature revision integrated into main after six successful CI groups; no history rewrite |
-| Environment outside code | Central settings validation; env examples; generator; ignored private files | backend/app/core/config.py; .env.example; .gitignore; scripts/configure.py | Invalid production/test-provider configurations rejected by tests |
-| No committed secrets | Secret placeholders only in examples; test-only credentials scoped to disposable data | .gitignore; CI/E2E fixtures | Working-tree review; historical Git-secret attestation is not implied |
-| Build/test every push | Backend, operator scripts, PostgreSQL, frontend, mailer, browser/SMTP; image startup, persistence and fresh-volume restore | .github/workflows/ci.yml | Push triggered the linked hosted run; actual per-job results are visible in Actions |
-| No automatic deployment | No deploy job, no SSH deployment action | .github/workflows/ci.yml; docs/RUNBOOK.md | Automated no-deploy contract and manual workflow review |
-| Complete README | Stack and native setup, roles, model/mail behavior and links | README.md | Updated against actual paths/commands; clean-room VM clone/run remains pending |
-| Deployment/operations runbook | Install, health, update, secrets, TLS, backup/restore, demonstration | docs/VM_SETUP.md; docs/RUNBOOK.md | Procedures supplied; unrun VM commands clearly identified |
-| New contributor clone/run | Approved revision + generated env + explicit key + compose up | README.md; docs/VM_SETUP.md | Cannot certify full VM reproducibility without actually running the VM gate |
-| Hard operations checkpoint | Published revision, passing hosted pipeline and documented manual release | docs/AUDIT.md | Target-VM/manual-release gate remains OPEN; evaluate current CI separately in Actions |
+## Final success criteria / Critères de réussite
 
-## Acceptance Rule
-
-Do not mark the entire professor project complete merely because local tests pass.
-The target-VM deployment/reboot and clean-room installation proofs remain concrete external
-gates. Hosted execution is now observable in the linked Actions run, including a real
-PostgreSQL pass; do not substitute it for a target VM that has not been exercised.
-The real Groq request has passed, while literal zero-cloud compliance remains an exception.
-All commands needed to collect them are documented; none are fabricated.
+- [x] **Working, containerized application.** Native application evidence and a
+  successful Linux CI stack run cover this part of the roadmap.
+  [Test ledger](TESTING.md) · [Containers job](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/39018674003/job/117355903206)
+- [ ] **Reproducible operation on the designated infrastructure.** The target
+  Linux VM deployment, reboot, restore and documented clean-clone handover are
+  still due. [VM setup](VM_SETUP.md) · [Runbook](RUNBOOK.md)
+- [ ] **No cloud dependency / Sans dépendance au cloud.** PostgreSQL, embeddings,
+  assets and mail capture run locally. The production configuration requires Groq
+  for answer generation and sends the question and selected context to that service.
+  To satisfy the literal requirement, run generation locally and verify a sourced
+  answer with external network access disabled after provisioning.
+  [AI runtime boundary](AI.md#runtime-and-data-boundary) ·
+  [Provider configuration](../backend/app/core/config.py)

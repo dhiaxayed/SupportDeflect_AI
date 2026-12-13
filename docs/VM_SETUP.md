@@ -66,9 +66,10 @@ docker compose exec -T backend python -c "import urllib.request; print(urllib.re
 docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT version_num FROM alembic_version;"'
 ```
 
-Expected: migration 0006; migrate exits 0; persistent services running/healthy; only Traefik
-has host-published ports. Visit PUBLIC_URL/login from another machine and PUBLIC_URL/mail/
-using Mailpit credentials. Show the local mailer state in Super Admin communications.
+For the audited revision, the expected migration is `0008`. Confirm that `migrate` exits 0
+and the long-running services are healthy. Only Traefik should have host-published ports.
+Visit PUBLIC_URL/login from another machine and PUBLIC_URL/mail/ using Mailpit credentials.
+Show the local mailer state in Super Admin communications.
 
 Perform the [runbook demonstration](RUNBOOK.md#presentation-checklist), down/up persistence
 and disposable restore drill. Record observed results, not expected output.
@@ -85,7 +86,6 @@ only share the report JSON. Retain VM identity, OS/IP/resources, approved Git re
 restore rehearsal result and browser/real-Groq evidence for the professor. Any failed check keeps
 the infrastructure checkpoint open.
 
-On 2 October 2026, the user confirmed that no VM exists yet. Hyper-V services are available on the
-Windows host, but there is no registered VM, no WSL distribution and no Docker Engine/CLI. Creating
-the target Linux VM and executing these commands is still required; this page does not claim it
-has already been done.
+Target-VM acceptance is open. Record the VM identity, exact Git revision and observed
+results in the [roadmap acceptance checklist](PROFESSOR_REQUIREMENTS.md#phase-2--infrastructure--semaines-5-à-8)
+after executing the procedure on the designated host.
