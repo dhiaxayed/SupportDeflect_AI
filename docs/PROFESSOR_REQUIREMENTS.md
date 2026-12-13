@@ -13,6 +13,11 @@ required for answer generation, so the roadmap's zero-cloud criterion remains op
 [Audited commit](https://github.com/dhiaxayed/SupportDeflect_AI/commit/b0ff90bdede9e4a219cd0b4630064bd82003ba01) ·
 [GitHub Actions evidence](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/39018674003)
 
+The December documentation push exposed new frontend dependency advisories in CI.
+The follow-up updated the affected lockfile entries and the local registry audit
+reported zero findings. [December verification](TESTING.md#revue-du-cahier-des-charges-du-13-décembre-2026) ·
+[Current results on main](https://github.com/dhiaxayed/SupportDeflect_AI/actions/workflows/ci.yml?query=branch%3Amain)
+
 **Bilan.** La phase 1 est validée pour le périmètre applicatif actuel.
 La stack conteneurisée et le pipeline ont été vérifiés en CI. Les phases 2 et 3
 restent ouvertes jusqu'au déploiement manuel sur la VM Linux cible, à la preuve
@@ -116,7 +121,8 @@ un clone propre. La génération de réponses dépend encore de Groq.
 - [x] **Automated build and test on every push / Build et tests à chaque push.**
   GitHub Actions is configured for pushes and pull requests. On the audited push,
   backend, PostgreSQL, frontend, mailer, browser and container jobs all passed.
-  The workflow builds and tests. Deployment is manual.
+  The December push also triggered the workflow and exposed the dependency audit
+  failure recorded above. Deployment is manual.
   [Workflow](../.github/workflows/ci.yml) ·
   [Successful push run](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/39018674003)
 - [x] **README and operator runbook / README et guide d'exploitation.** The repository

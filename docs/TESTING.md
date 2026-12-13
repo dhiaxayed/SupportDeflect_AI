@@ -1,5 +1,20 @@
 # Verification Ledger
 
+## Revue du cahier des charges du 13 décembre 2026
+
+La revue a vérifié 192 tests backend, 65 tests frontend, 8 tests mailer et 12 tests
+d'exploitation en local. Elle a aussi vérifié l'indexation MiniLM hors ligne, la
+persistance du vecteur et l'isolation entre organisations sur une base temporaire.
+La configuration Compose HTTP et son extension TLS ont été validées. La VM cible
+reste à vérifier. [Suivi des trois phases](PROFESSOR_REQUIREMENTS.md)
+
+Le [premier push de la revue](https://github.com/dhiaxayed/SupportDeflect_AI/actions/runs/49121248847)
+a échoué à l'étape `npm audit --audit-level=high` du job frontend. L'audit
+local du lockfile a confirmé de nouveaux avis concernant Vite, `cross-spawn` et
+`ws`, ainsi que des avis de sévérité modérée. Les versions corrigées ont été
+résolues dans les plages de dépendances existantes. Le nouvel audit du lockfile
+frontend a signalé zéro vulnérabilité. [Résultats actuels de la CI sur main](https://github.com/dhiaxayed/SupportDeflect_AI/actions/workflows/ci.yml?query=branch%3Amain)
+
 ## Revue de publication du 17 octobre 2026
 
 La revue couvre toutes les modifications en attente : présentation publique, formulaires,
